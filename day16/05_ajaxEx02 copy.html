@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Hero Squad</title>
+
+    <!-- 🔹 CSS는 기존 그대로 -->
+    <style>
+        /* ================= FONT ================= */
+        @font-face {
+            font-family: 'MyFont';
+            src: url('../font/배민내용폰트.ttf') format('truetype');
+        }
+
+        @font-face {
+            font-family: 'MyFont2';
+            src: url('../font/EduAUVICWANTGuides-SemiBold.ttf') format('truetype');
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f4f4f4;
+            color: #111;
+            font-family: MyFont;
+        }
+
+        #header {
+            background: #0b0b0b;
+            color: #b0daf7;
+            padding: 80px 40px 100px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #header h1 {
+            font-size: 3.6rem;
+            letter-spacing: 8px;
+            font-weight: 500;
+            margin-bottom: 28px;
+            text-shadow:
+                0 0 8px rgba(143,211,255,.35),
+                0 0 24px rgba(143,211,255,.15);
+        }
+        #header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(143,211,255,.12),
+            transparent 60%
+        );
+    pointer-events: none;
+}
+
+        #header p {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: rgba(143,211,255,.65);
+        }
+
+        #header::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8fd3ff, transparent);
+            margin: 40px auto 0;
+        }
+
+        #section {
+            margin-top: -60px;
+            padding: 0 100px 120px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .member {
+            width: 240px;
+            padding: 28px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            border: 1px solid rgba(0,0,0,.08);
+            box-shadow:
+                0 10px 20px rgba(0,0,0,.12),
+                inset 0 1px 0 rgba(255,255,255,.6);
+            transition: all .25s ease;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: fadeIn .6s ease forwards;
+        }
+
+        .member:nth-child(2) { animation-delay: .15s; }
+        .member:nth-child(3) { animation-delay: .3s; }
+
+        .member:hover {
+            transform: translateY(-6px);
+            box-shadow:
+                0 18px 30px rgba(0,0,0,.2),
+                inset 0 1px 0 rgba(255,255,255,.8);
+        }
+
+        /* 카드 위 은은한 유리 레이어 */
+.member::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.45),
+            rgba(255,255,255,0)
+        );
+    opacity: .35;
+    pointer-events: none;
+}
+
+/* 카드 포커스 라인 */
+.member::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    box-shadow:
+        0 0 0 1px rgba(143,211,255,.35),
+        0 0 24px rgba(143,211,255,.15);
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+
+.member:hover::after {
+    opacity: 1;
+}
+
+/* position 기준 */
+.member {
+    position: relative;
+}
+
+        .member h2 {
+            font-family: MyFont2;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .member p {
+            font-size: .9rem;
+            color: #444;
+            margin: 6px 0;
+        }
+
+        .member p:nth-of-type(2) {
+            margin-top: 18px;
+            font-size: .75rem;
+            letter-spacing: 2px;
+            color: #888;
+        }
+
+        .member ul {
+            margin-top: 10px;
+            padding-left: 0;
+            list-style: none;
+            position: relative;
+        }
+
+        .member li {
+            font-size: .85rem;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(0,0,0,.08);
+            letter-spacing: 1px;
+            opacity: .85;
+            position: relative;
+            padding-left: 14px;
+        }
+        .member li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: rgba(143,211,255,.8);
+    font-size: 1rem;
+}
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header id="header">
+    <p>LOADING SQUAD DATA...</p>
+</header>
+
+<section id="section"></section>
+
+<script>
+document.addEventListener('DOMContentLoaded', init);
+
+function init() {
+    fetch('https://mdn.github.io/learning-area/javascript/oojs/json/superheroes.json')
+        .then(res => res.json())
+        .then(render)
+        .catch(console.error);
+}
+
+function render(data) {
+    renderHeader(data);
+    renderMembers(data.members);
+}
+
+function renderHeader({ squadName, homeTown, formed }) {
+    const header = document.getElementById('header');
+    header.innerHTML = '';
+
+    const h1 = document.createElement('h1');
+    h1.textContent = squadName;
+
+    const p = document.createElement('p');
+    p.textContent = `${homeTown} // formed : ${formed}`;
+
+    header.append(h1, p);
+}
+
+function renderMembers(members) {
+    const section = document.getElementById('section');
+    const fragment = document.createDocumentFragment();
+
+    members.forEach(member => {
+        fragment.appendChild(createMemberCard(member));
+    });
+
+    section.appendChild(fragment);
+}
+
+function createMemberCard({ name, age, powers }) {
+    const card = document.createElement('div');
+    card.className = 'member';
+
+    card.innerHTML = `
+        <h2>${name}</h2>
+        <p>Age : ${age}</p>
+        <p>SUPER POWER</p>
+        <ul>
+            ${powers.map(power => `<li>${power}</li>`).join('')}
+        </ul>
+    `;
+
+    // 🔹 미세한 인터랙션 (디자인 변경 없음)
+    const items = card.querySelectorAll('li');
+    card.addEventListener('mouseenter', () => {
+        items.forEach((li, i) => {
+            li.style.transition = 'all .3s ease';
+            li.style.opacity = '1';
+            li.style.transform = `translateX(${i * 2}px)`;
+        });
+    });
+
+    card.addEventListener('mouseleave', () => {
+        items.forEach(li => {
+            li.style.opacity = '.85';
+            li.style.transform = 'translateX(0)';
+        });
+    });
+
+    return card;
+}
+</script>
+
+</body>
+</html>

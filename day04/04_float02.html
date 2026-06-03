@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- 
+    p-bex : 500*500
+    box : 부모 box 안에 3등분해서 넣기
+    -->
+    <style>
+        .p-box{
+            width: 500px;
+            height: 500px;
+            border: 1px solid black;
+        }
+        .box{
+            /* calc(식) : 연산자 앞뒤로 띄어쓰기를 해야 정확하게 게산됨. */
+            width: calc(100% / 3);
+            height: 100%;
+            float: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="p-box">
+        <div class="box"></div>
+        <div class="box"></div>
+        <div class="box"></div>
+    </div>   
+</body>
+</html>

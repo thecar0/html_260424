@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>array iteration method : 순환구조에서 사용하는 메서드들...</h1>
+    <!-- 
+        - array.reduce(callback funcrion(total, value, index, self), [init]);
+          : reduce(리듀서) 함수를 실행하고, 그 결과의 누적값을 리턴
+        - array.every(callback funcrion(value, index, self));
+          : 콜백함수의 리턴 조건에 모든 배열이 만족하면 true / false (AND)
+        - array.some(callback funcrion(value, index, self));
+          : 콜백함수의 리턴 조건에 하나의 값이 만족하면 true / false (OR)
+        - array.indexLf('str', [start index]);
+          : 해당 문자가 존재하면 index 리턴
+        - array.lastindexLf('str', [start index]);
+          : 뒤에서부터 해당 문자가 존재하면 index 리턴
+        - array.find(callback funcrion(value, index, slef));
+          : 검색 조건에 만족하는 첫번째 값을 리턴
+        - array.findIndex(callback funcrion(value, index, slef));
+          : 검색 조건에 만족하는 첫번째 번지를 리턴
+        - array.from('객체')    : 순서가 있거나 순환 구조를 가지고 있는 객체를 배열로 변환
+        - array.includes('str') : 배열에 str값이 있으면 true / 없으면 false
+        - array.keys()          : index만 배열로 리턴
+        - array.entries()       : index:value 구조값을 만들어 배열에 담아 리턴
+    -->
+    <script>
+        const fruits = ['apple','banana','orange','apple','mango'];
+        
+        let key = fruits.keys();
+        console.log(key);  // 객체만 출력 (내용이 보이지 않음.)
+        // key.forEach(v => console.log(v));
+ 
+        for(let k of key){
+            console.log(k);
+        }
+
+        let entry = fruits.entries();
+        console.log(entry);
+        // [[],[],[],[]]
+        for(let en of entry){
+            console.log(en);
+        }
+
+        entry.forEach(v => console.log(v));
+
+        // indexOf 사용
+        // 값이 없으면 -1을 리턴
+        let index = fruits.indexOf('apple', 1);
+        console.log(index);
+
+        const arr = [3,4,7,5,8,4,8,2,0,4,9];
+        // reduce 사용
+        let sum = arr.reduce(function(total, value){
+            return tatal + value;
+        }, 100); // total에 100입력 (초기값)
+        console.log(sum);
+
+        // find 사용 (조건에 맞는 첫번째 값 리턴)
+        let findArr = arr.find((v) => {
+            return v > 5;
+        });
+        console.log(findArr ?? '없음');  // 조건에 맞는 값이 없다면 undefined
+
+        // every => and / some => or 사용
+        let even = arr.every(v => v % 2 == 0); // 전부 짝수인지
+        console.log(even); // false
+
+        let even2 = arr.some(v => v % 2 == 0); // 짝수가 있는지
+        console.log(even2); // 
+ 
+    </script>
+</body>
+</html>

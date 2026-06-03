@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSP GAME</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+    *{ box-sizing: border-box; }
+
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:radial-gradient(circle,#0f172a,#020617);
+        font-family:'Press Start 2P', cursive;
+        color:#e5e7eb;
+    }
+
+    /* ===== GAME SCREEN ===== */
+    .game-screen{
+        width:420px;
+        padding:26px;
+        background:#020617;
+        border-radius:18px;
+        text-align:center;
+        box-shadow:0 0 0 4px #334155,0 0 40px rgba(0,255,255,.15);
+    }
+
+    /* ===== TITLE ===== */
+    h1{
+        font-size:32px;
+        letter-spacing:6px;
+        margin-bottom:22px;
+        animation:blink 2.5s infinite;
+    }
+    @keyframes blink{
+        0%,45%,100%{opacity:1;}
+        50%{opacity:.3;}
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-area{
+        display:flex;
+        justify-content:center;
+        gap:12px;
+        margin-bottom:16px;
+    }
+    button{
+        width:90px;
+        height:90px;
+        border-radius:12px;
+        border:2px solid #475569;
+        background-color:#020617;
+        background-repeat:no-repeat;
+        background-position:center;
+        cursor:pointer;
+        transition:transform .15s;
+        filter:drop-shadow(3px 3px 0 #000);
+    }
+    button:hover{ transform:scale(1.1); }
+    button:active{ transform:scale(1.03); }
+
+    #scissorsBtn{background-image:url(../image/가위.png);}
+    #rockBtn{background-image:url(../image/바위.png);}
+    #paperBtn{background-image:url(../image/보.png);}
+
+    /* ===== LOG ===== */
+    #ol{
+        list-style:none;
+        padding:0;
+        margin:8px 0;
+        font-size:11px;
+        min-height:22px;
+    }
+
+    /* ===== SCORE ===== */
+    #h3{font-size:12px;margin:10px 0 4px;}
+    .rate{font-size:12px;margin-bottom:10px;}
+
+    /* ===== RECORD ===== */
+    .menu-btn{
+        width:160px;
+        height:36px;
+        font-size:12px;
+        background:#020617;
+        border:2px solid #38bdf8;
+        color:#38bdf8;
+        cursor:pointer;
+    }
+    #recordBox{
+        display:none;
+        margin-top:12px;
+        padding:10px;
+        border:1px solid #38bdf8;
+        border-radius:10px;
+        font-size:11px;
+    }
+
+    #recordBox h3{text-align:center;}
+    #recordBox .summary,
+    #recordBox ul{text-align:left;}
+    #recordBox .summary{
+        line-height: 1.8;
+        margin-bottom: 10px;
+    }
+
+    #recordBox ul{
+        list-style:none;
+        padding:0;
+        max-height:120px;
+        overflow-y:auto;
+    }
+    #recordBox li{
+        margin-bottom:6px;
+        padding:4px 6px;
+        background:rgba(255,255,255,.06);
+        border-radius:6px;
+    }
+
+    /* ===== EFFECT LAYER ===== */
+    #effect{
+        position:fixed;
+        inset:0;
+        pointer-events:none;
+    }
+
+    /* ===== CONFETTI (WIN) ===== */
+    .confetti{
+        position:absolute;
+        width:6px;
+        height:10px;
+        animation:pop .9s ease-out forwards;
+    }
+    @keyframes pop{
+        from{transform:translateY(0) rotate(0);opacity:1;}
+        to{transform:translateY(140px) rotate(360deg);opacity:0;}
+    }
+
+    /* ===== SKULL (LOSE) ===== */
+    .skull{
+        position:absolute;
+        font-size:40px;
+        animation:skullPop 1s ease-out forwards;
+    }
+    @keyframes skullPop{
+        0%{transform:scale(0) translateY(0);opacity:0;}
+        30%{transform:scale(1.3) translateY(-20px);opacity:1;}
+        100%{transform:scale(0.6) translateY(40px);opacity:0;}
+    }
+
+    /* ===== SHAKE ===== */
+    .shake{
+        animation:shake .25s;
+    }
+    @keyframes shake{
+        0%{transform:translate(0);}
+        25%{transform:translate(-6px,0);}
+        50%{transform:translate(6px,0);}
+        75%{transform:translate(-4px,0);}
+        100%{transform:translate(0);}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="game-screen">
+    <h1>GAME</h1>
+
+    <div class="btn-area">
+        <button id="scissorsBtn"></button>
+        <button id="rockBtn"></button>
+        <button id="paperBtn"></button>
+    </div>
+
+    <ol id="ol"></ol>
+
+    <h3 id="h3">승리 0 / 무승부 0 / 패배 0</h3>
+    <p class="rate">WIN RATE <span id="result">0</span>%</p>
+
+    <button id="recordBtn" class="menu-btn">RECORD</button>
+    <div id="recordBox"></div>
+</div>
+
+<div id="effect"></div>
+
+<script>
+    const ol = document.getElementById('ol');
+    const h3 = document.getElementById('h3');
+    const resultSpan = document.getElementById('result');
+    const recordBtn = document.getElementById('recordBtn');
+    const recordBox = document.getElementById('recordBox');
+    const effect = document.getElementById('effect');
+
+    const rsp = ['가위','바위','보'];
+    const records = [];
+
+    let win=0, draw=0, lose=0, gameCount=0;
+
+    scissorsBtn.onclick=()=>playGame(0);
+    rockBtn.onclick=()=>playGame(1);
+    paperBtn.onclick=()=>playGame(2);
+
+    function playGame(player){
+        gameCount++;
+        const com=Math.floor(Math.random()*3);
+        let result='';
+
+        if(player===com){
+            draw++; result='무승부';
+        }else if(
+            (player===0&&com===2)||
+            (player===1&&com===0)||
+            (player===2&&com===1)
+        ){
+            win++; result='승리'; winEffect();
+        }else{
+            lose++; result='패배'; loseEffect();
+        }
+
+        const log=`${gameCount}판 | 나:${rsp[player]} / 컴:${rsp[com]} → ${result}`;
+        records.push(log);
+
+        let shortResult = '';
+        if(result === '승리') shortResult = 'WIN';
+        else if(result === '패배') shortResult = 'LOSE';
+        else shortResult = 'DRAW';
+
+    ol.innerHTML = `<li>${shortResult}</li>`;
+
+        h3.innerText=`승리 ${win} / 무승부 ${draw} / 패배 ${lose}`;
+        const total=gameCount-draw;
+        resultSpan.innerText= total===0?0:((win/total)*100).toFixed(2);
+    }
+
+    /* ===== EFFECT FUNCTIONS ===== */
+    function winEffect(){
+        for(let i=0;i<24;i++){
+            const c=document.createElement('span');
+            c.className='confetti';
+            c.style.left=Math.random()*100+'vw';
+            c.style.top='40vh';
+            c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+            effect.appendChild(c);
+            setTimeout(()=>c.remove(),900);
+        }
+    }
+
+    function loseEffect(){
+        const screen=document.querySelector('.game-screen');
+        screen.classList.add('shake');
+        setTimeout(()=>screen.classList.remove('shake'),250);
+
+        // 💀 해골 이펙트
+        for(let i=0;i<6;i++){
+            const skull=document.createElement('div');
+            skull.className='skull';
+            skull.innerText='💀';
+            skull.style.left=40+Math.random()*20+'vw';
+            skull.style.top=40+Math.random()*10+'vh';
+            effect.appendChild(skull);
+            setTimeout(()=>skull.remove(),1000);
+        }
+    }
+
+    /* ===== RECORD ===== */
+    recordBtn.onclick=()=>{
+        if(recordBox.style.display==='block'){
+            recordBox.style.display='none';
+            recordBtn.innerText='RECORD';
+        }else{
+            recordBox.style.display='block';
+            recordBtn.innerText='CLOSE';
+            recordBox.innerHTML=`
+                <h3>RECORD</h3>
+                <div class="summary">
+                    총 ${gameCount}판<br>
+                    승 ${win} / 무 ${draw} / 패 ${lose}
+                </div>
+                <ul>${records.map(r=>`<li>${r}</li>`).join('')}</ul>
+            `;
+        }
+    };
+</script>
+
+</body>
+</html>

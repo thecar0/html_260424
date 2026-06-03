@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .c{
+            color: darkgreen;
+        }
+        .c1{
+            color: darkred;
+        }
+    </style>
+</head>
+<body>
+    <fieldset>
+        파일명 : <input type="text" id="fileName">
+        <button id="btn">확인</button>
+        <h3 id="result"></h3>
+    </fieldset>
+
+    <script>
+        // input에 파일명.확장자 형태로 입력하여 확인버튼을 클릭하면
+        // 이미지 파일인지 아닌지 검사
+        // 이미지 파일이면 '정상파일입니다.' - 초록
+        // 아니면 '이미지파일만 가능합니다.' - 빨강
+
+        // /\.(jpg|jpeg|gif|png|bmp)$/i
+
+        document.getElementById('btn').addEventListener('click', () => {
+            const fileName = document.getElementById('fileName').value.trim();
+            const result = document.getElementById('result');
+
+            if(fileName.match(/\.(jpg|jpeg|gif|png|bmp)$/i)){
+                result.innerHTML = `<span class="c">정상파일입니다.<span>`;
+            }else{
+                result.innerHTML = `<span class="c1">이미지파일만 가능합니다.<span>`;
+            }
+        });   
+    </script>
+</body>
+</html>

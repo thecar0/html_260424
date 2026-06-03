@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>여행 준비물 점검 목록</h1>
+    <form action="">
+        <input type="text" id="item">
+        <button type="button" id="btn">추가</button>
+    </form>
+    <div>
+        <ul id="itemList"></ul>
+    </div>
+
+    <script>
+        const itemInput = document.getElementById('item');
+        const itemBtn = document.getElementById('btn');
+        const itemList = document.getElementById('itemList');
+
+        itemBtn.addEventListener('click',()=>{
+            let value = itemInput.value.trim();
+            if(!value){
+                alert('내용을 입력해주세요');
+                itemInput.focus;
+                return;
+            }
+
+            const span = document.createElement('span');
+            span.textContent = value;
+
+            const delBtn = document.createElement('button');
+            delBtn.textContent = '❌';
+            delBtn.addEventListener('click',()=>{
+                span.remove();
+                delBtn.remove();
+            }); 
+            
+            itemList.append(span, delBtn);
+
+            itemInput.value = '';
+        });
+    </script>
+</body>
+</html>

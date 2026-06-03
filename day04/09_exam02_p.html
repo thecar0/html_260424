@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .menu-box{
+            width: 200px;
+            float: left;
+            background-color: antiquewhite;
+        }
+        .menu-box>a{
+            display: block;
+            height: 50px;
+            text-decoration: none;
+            text-align: center;
+            line-height: 50px;
+            font-size: 20px;
+            color: black;
+            border: 1px solid black;
+            border-bottom: none;
+        }
+        .menu-box>.end{
+            border-bottom: 1px solid black;
+        }
+        .menu-box:hover{
+            background-color: antiquewhite;
+        }
+        .image-box{
+            width: calc(100% - 210px);
+            height: 700px;
+            float: right;
+            background-color: black;
+            background-image: url(../image/차몽.jpg);
+            background-position: center;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="menu-box">
+            <a href="">menu1</a>
+            <a href="">menu2</a>
+            <a href="">menu3</a>
+            <a href="" class="end">menu4</a>
+        </div>
+        <div class="image-box"></div>
+    </div>
+</body>
+</html>

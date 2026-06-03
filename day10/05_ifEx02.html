@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .effect {
+            margin-top: 20px;
+            font-size: 40px;
+            height: 60px;
+        }
+
+        /* 🎉 폭죽 애니메이션 */
+        .confetti span {
+            display: inline-block;
+            animation: pop 1s ease-out forwards;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: translateY(20px) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* 💀 해골 */
+        .skull {
+            animation: shake 0.5s ease-in-out 2;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .result.pass {
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .result.fail {
+            color: #dc2626;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+    이름, 국어, 영어, 수학 점수를 입력받고 계산 버튼을 클릭하면
+    합계, 평균, 평균이 80점 이상이면 합격
+    국어, 영어, 수학 점수가 숫자가 아니거나, 공백이거나 0~100사이의 값이 아니라면
+    alert 창을 띄워 안내
+    -->
+    <h2>성적 계산기</h2>
+
+    <input type="text" id="name" placeholder="이름"><br>
+    <input type="text" id="kor" placeholder="국어"><br>
+    <input type="text" id="eng" placeholder="영어"><br>
+    <input type="text" id="math" placeholder="수학"><br>
+
+    <button id="cBtn">계산</button>
+    <div id="result"></div>
+    <div id="effect" class="effect"></div>
+
+    <script>
+        const btn = document.getElementById("cBtn");
+
+        btn.addEventListener("click", () => {
+            const name = document.getElementById("name").value.trim();
+            const kor = document.getElementById("kor").value.trim();
+            const eng = document.getElementById("eng").value.trim();
+            const math = document.getElementById("math").value.trim();
+
+
+            // 이름 검사
+            if (name === "") {
+                alert("이름을 입력하세요");
+                return;
+            }
+
+            // 점수 배열
+            const scores = [kor, eng, math];
+
+            // 점수 유효성 검사
+            for (let score of scores) {
+                if (score === "" || isNaN(score)) {
+                    alert("숫자로 입력하세요");
+                    return;
+                }
+
+                const num = Number(score);
+                if (num < 0 || num > 100) {
+                    alert("점수는 0~100 사이여야 합니다");
+                    return;
+                }
+            }
+
+            const total = Number(kor) + Number(eng) + Number(math);
+            const avg = total / 3;
+            const pass = avg >= 80 ? "합격" : "불합격";
+
+            const resultBox = document.getElementById("result");
+
+            resultBox.className = "result " + (avg >= 80 ? "pass" : "fail");
+
+            resultBox.innerHTML = `
+                <p>이름: ${name}</p>
+                <p>합계: ${total}</p>
+                <p>평균: ${avg.toFixed(2)}</p>
+                <p>결과: ${pass}</p>
+            `;
+            const effectBox = document.getElementById("effect");
+            effectBox.innerHTML = ""; // 이전 효과 제거
+
+            if (avg >= 80) {
+                // 🎉 폭죽
+                effectBox.className = "effect confetti";
+                effectBox.innerHTML = `
+                <span>🎉</span>
+                <span>🎉</span>
+                <span>🎉</span>
+                `;
+            } else {
+                // 💀 해골
+                effectBox.className = "effect skull";
+                effectBox.innerHTML = "💀";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>set을 활용한 로또 만들기</h1>
+
+    <button id="makeRandom1">랜덤번호 6자리 생성(출력)</button>
+    <h2 id="myLottoNums">내 로또 번호</h2>
+
+    <button id="makeRandom2">당첨번호 생성(보너스 포함)</button>
+    <h2 id="winLottoNums">당첨 번호</h2>
+
+    <button id="ranking">당첨여부 확인</button>
+    <h3 id="rankingcheck">몇등 당첨?</h3>
+
+    <script>
+        let myLotto = [];
+        let winLotto = [];
+        let bonus = 0;
+
+        function makeLotto() {
+            const set = new Set();
+        
+            while (set.size < 6) {
+                set.add(Math.floor(Math.random() * 45) + 1);
+            }
+        
+            return [...set];
+        }
+
+        document.getElementById('makeRandom1').addEventListener('click', () => {
+        myLotto = makeLotto();
+        document.getElementById('myLottoNums').innerText = myLotto.join(', ');
+        });
+
+        document.getElementById('makeRandom2').addEventListener('click', () => {
+        winLotto = makeLotto();
+
+        do {
+            bonus = Math.floor(Math.random() * 45) + 1;
+        } while (winLotto.includes(bonus));
+
+        document.getElementById('winLottoNums').innerText =
+            `${winLotto.join(', ')} + [${bonus}]`;
+        });
+
+        document.getElementById('ranking').addEventListener('click', () => {
+            let match = myLotto.filter(n => winLotto.includes(n)).length;
+            let result = '낙첨';
+
+            if (match === 6) result = '1등';
+            else if (match === 5 && myLotto.includes(bonus)) result = '2등';
+            else if (match === 5) result = '3등';
+            else if (match === 4) result = '4등';
+            else if (match === 3) result = '5등';
+
+            document.getElementById('rankingcheck').innerText = result;
+        });
+    </script>
+</body>
+</html>

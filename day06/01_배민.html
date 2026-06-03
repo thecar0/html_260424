@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(120, 233, 233);
+        }
+        @font-face {
+            font-family: 'MyFont';
+            src: url('../font/배민\ 폰트.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'MyFont2';
+            src: url('../font/배민내용폰트.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'MyFont3';
+            src: url('../font/배민음식이름.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+         @font-face {
+            font-family: 'MyFont4';
+            src: url('../font/배민\ 메뉴\ 내용.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+         }
+        .title{
+            font-family: 'MyFont';
+            font-size: 60px;
+            text-align: center;
+            margin-top: 50px;
+            margin-left: 50%;
+            transform: translate(-50%);
+        }
+        .subtitle{
+            font-family: 'MyFont2';
+            font-size: 30px;
+            text-align: center;
+            margin-top: 80px;
+            margin-left: 50%;
+            transform: translate(-50%);
+        }
+        .foodtitle{
+            font-family: 'MyFont3';
+            font-size: 30px;
+            text-align: center;
+            margin-top: 40px;
+            margin-left: 50%;
+            transform: translate(-50%);
+        }
+        .foodbox{
+            width: 380px;
+            height: 600px;
+            background-color: white;
+            border-radius: 20px;
+            margin-top: 120px;
+            margin-left: 50%;
+            transform: translate(-50%);
+            overflow: hidden;
+            box-shadow: 5px 5px 5px gray;
+        }
+        .foodphoto1{
+            background-image: url(../image/비빔밥.jpeg);
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        .foodphoto2{
+            background-image: url(../image/라면.jpeg);
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        .foodphoto3{
+            background-image: url(../image/돈까스.jpeg);
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        .foodphoto4{
+            background-image: url(../image/스테이크.jpeg);
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        .foodphoto5{
+            background-image: url(../image/피자.jpeg);
+            width: 100%;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        .foodcontent{
+            font-family: 'MyFont4';
+            font-size: 20px;
+            text-align: center;
+            margin-top: 40px;
+            margin-left: 50%;
+            transform: translate(-50%);
+        }
+        .pay{
+            background-color: whitesmoke;
+            width: 80%;
+            height: 50px;
+            margin-top: 95px;
+            margin-left: 50%;
+            transform: translate(-50%);
+            border: none;
+            border-radius: 20px;
+        }
+        button:hover{
+            background-color: gray;
+        }
+        .icon{
+            width: 50px;
+            height: 50px;
+            background-image: url(../image/배민아이콘.png);
+            background-size: cover;
+            background-position: center;
+            bottom: 30px;
+            right: 30px;
+            float: right;
+            border: none;
+            position: sticky;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">배달의 민족</div>
+    <div class="subtitle">넌 배달할 때가 제일 멋있어</div>
+    <div class="foodbox">
+        <div class="foodphoto1"></div>
+        <div class="foodtitle">비빔밥</div>
+        <div class="foodcontent">신선한 재료 듬뿍,<br> 든든함은 기본인 한 그릇</div>
+        <div class="price"></div>
+        <button class="pay">바로결제</button>
+    </div>
+    <div class="foodbox">
+        <div class="foodphoto2"></div>
+        <div class="foodtitle">라면</div>
+        <div class="foodcontent">부담 없는 가격으로<br> 즐기는 뜨끈한 한 끼</div>
+        <div class="price"></div>
+        <button class="pay">바로결제</button>
+    </div>
+    <div class="foodbox">
+        <div class="foodphoto3"></div>
+        <div class="foodtitle">돈까스</div>
+        <div class="foodcontent">바삭한 식감과<br> 꽉 찬 만족감의 정석</div>
+        <div class="price"></div>
+        <button class="pay">바로결제</button>
+    </div>
+    <div class="foodbox">
+        <div class="foodphoto4"></div>
+        <div class="foodtitle">스테이크</div>
+        <div class="foodcontent">가격은 착하게, <br>풍미는 제대로 담은<br> 한 접시</div>
+        <div class="price"></div>
+        <button class="pay">바로결제</button>
+    </div>
+    <div class="foodbox">
+        <div class="foodphoto5"></div>
+        <div class="foodtitle">피자</div>
+        <div class="foodcontent">나눠 먹기 좋은<br> 가성비 메뉴,<br> 언제나 옳은 선택</div>
+        <div class="price"></div>
+        <button class="pay">바로결제</button>
+    </div>
+    <button class="icon"></button>
+</body>
+</html>

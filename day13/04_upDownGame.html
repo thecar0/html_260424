@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+    1~99까지 숫자 중 하나를 랜덤으로 선택하여 해당 숫자를 맞추는 게임
+    -->
+    <div>
+        <button id="random">랜덤 숫자 생성 버튼</button> <!-- Game start -->
+        <button id="reset">다시시도</button>
+        <h1 id="printMsg"></h1>
+    </div>
+    <div>
+        <input type="text" id="myNum"> <!-- 랜덤 숫자 생성을 하지 않았습니다. -->
+        <button id="compareNum">제출</button>
+        <h1 id="resul"></h1>
+    </div>
+
+    <script>
+        let answer = null;   
+        
+        const randomBtn = document.getElementById('random');
+        const resetBtn = document.getElementById('reset');
+        const compareBtn = document.getElementById('compareNum');       
+        const printMsg = document.getElementById('printMsg');
+        const result = document.getElementById('resul');
+        const myNum = document.getElementById('myNum');     
+        
+        randomBtn.addEventListener('click', () => {
+            answer = Math.floor(Math.random() * 99) + 1;
+            printMsg.textContent = 'Game start';
+            result.textContent = '';
+            myNum.value = '';
+        });     
+
+
+        compareBtn.addEventListener('click', () => {
+            if (answer === null) {
+                result.textContent = '랜덤 숫자를 먼저 생성하세요';
+                return;
+            }       
+            
+            const userNum = Number(myNum.value);        
+            
+            if (userNum < 1 || userNum > 99 || isNaN(userNum)) {
+                result.textContent = '1~99 사이 숫자를 입력하세요';
+                return;
+            }       
+            if (userNum === answer) {
+                result.textContent = `${answer} 정답`;
+            } else if (userNum < answer) {
+                result.textContent = `${userNum} UP`;
+            } else {
+                result.textContent = `${userNum} DOWN`;
+            }       
+            myNum.value = '';
+        });     
+
+        resetBtn.addEventListener('click', () => {
+            answer = null;
+            printMsg.textContent = '';
+            result.textContent = '';
+            myNum.value = '';
+        });
+    </script>
+</body>
+</html>

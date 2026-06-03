@@ -1,0 +1,427 @@
+@import url(../day06/reset.css);
+
+@font-face {
+    font-family: 'MyFont';
+    src: url('../font/NotoSansKR-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'MyFont2';
+    src: url('../font/배민음식이름.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+body{
+    font-family: MyFont;
+    color: black;
+}
+
+.wrap{
+    min-width: 1400px;
+}
+
+/*inner : 1360px*/
+.inner{
+    width: 1360px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+
+
+/*전체 content-box padding 120px*/
+.con-box{
+    padding: 120px 0;
+}
+
+header{
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 100;
+}
+
+.top, .menu{
+    border-bottom: 1px solid gray;
+    padding: 10px 0;
+}
+.top a, .menu a{
+    color: gray;
+    font-weight: 500;
+    margin: 10px;
+    letter-spacing: -1.5px;
+}
+.left-box .agreen{
+    color: darkgreen;
+}
+.left-box{
+    font-size: 13px;
+    float: left;
+}
+.right-box{
+    font-size: 11px;
+    float: right;
+}
+.right-box a{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.top span{
+    color: darkgray;
+    margin-right: 3px;
+}
+.menu{
+    width: 100%;
+    padding: 10px 0;
+    background-color: white;
+}
+.left-menu{
+    display: flex;
+    font-size: 20px;
+    align-items: center;
+}
+.right-menu button{
+    background-color: white;
+    width: 80px;
+    height: 40px;
+    border-radius: 20px;
+    border-color: darkgreen;
+    color: darkgreen;
+    cursor: pointer;
+}
+
+
+
+main>.slide{
+    width: 100%;
+    height: 532px;
+    background-image: url(../image/민속박물관/imgi_6_202509161994fd0d1ca60.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+main>.slide .upli1, .upli2{
+    font-family: MyFont2;
+    color: white;
+    font-size: 50px;
+    letter-spacing: 1px;
+}
+main>.slide .upli1{
+    padding-top: 80px;
+}
+main>.slide .downli1, .downli2{
+    color: white;
+    font-size: 25px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+.downli1{
+    margin-top: 7%;
+}
+main>.slide .slide-time{
+    width: 1360px;
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    bottom: 40px;
+}
+main>.slide .slide-time>.slide-time-left{
+    flex: 1;
+    background-color: white;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+main>.slide .slide-time>.slide-time-right{
+    width: 270px;
+    height: 80px;
+    box-sizing: border-box;
+    background-color: darkgreen;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 80px;
+}
+.slide-time-right a{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.slide-time-left .time-left-left{
+    margin-right: auto;
+    padding: 0 120px;
+    display: flex;
+    align-items: center;
+}
+.slide-time-left ul{
+    display: flex;
+    gap: 40px;
+    margin-right: auto;
+    position: relative;
+    left: -50px;
+}
+main>.slide .slide-time>.slide-time-right img{
+    filter: invert(1);
+}
+main>.slide .slide-time>.slide-time-right a{
+    color: white;
+    font-weight: 700;
+}
+
+
+
+.con1{
+    width: 100%;
+    height: 650px;
+}
+.con1 .con1-1-top, .con1-2-top{
+    border-bottom: 2px solid black;
+}
+.con1 .con1-1-top{
+    margin-bottom: 10%;
+}
+.con1 .con1-2-top{
+    margin-bottom: 3.5%;
+}
+.con1 .con1-1-top>span, .con1-2-top>span{
+    font-size: 44px;
+    font-weight: 700;
+}
+.con1 .con1-1-top>a img, .con1-2-top>a img{
+   width: 40px;
+   height: 40px;
+   float: right;
+   padding-top: 5.5%;
+}
+.con1 .con1-2-top img{
+    padding-top: 2%;
+}
+.con1 .con1-1{
+    width: 336px;
+    height: 650px;
+}
+.con1 .con1-1 .con1-1-img img{
+    width: 100%;
+    padding-bottom: 0%;
+}
+.con1 .con1-2{
+    width: 944px;
+    height: 650px;
+}
+.con1 .con1-2-1,
+.con1 .con1-2-2{
+    display: flex;
+    align-items: flex-start;
+}
+.con1 .text-box{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 20px;
+}
+.con1 .con1-2-1{
+    margin-bottom: 3.8%;
+}
+.con1 .con1-2-1>img, .con1-2-2>img{
+    width: 320px;
+    height: 200px;
+}
+.con1 .text-box strong{
+    font-size: 20px;
+    font-weight: 700;
+}
+.con1 .text-box span{
+    font-size: 16px;
+    margin: 15px 0 20px 0;
+}
+.con1 .text-box p{
+    font-size: 15px;
+    margin: 10px 0 15px 0;
+}
+.con1 .text-box a{
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+    color: black;
+    gap: 4px;
+}
+.con1 .con1-1-bt, .con1-2-bt{
+    text-align: center;
+    margin-top: 30px;
+}
+.con1 .con1-1-bt img, .con1-2-bt img{
+    padding: 0 15px;
+    filter: opacity(0.3);
+}
+.con1 button{
+    all: unset;         
+    cursor: pointer;
+}
+.con1 .con1-1-bt span, .con1-2-bt span{
+    padding: 0 5px;
+    color: gray;
+    font-weight: 600;
+}
+
+.con2{
+    width: 100%;
+    background-image: url(../image/민속박물관/con2배경.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.con2 .inner{
+    display: flex;
+    flex-direction: column;
+}
+.con2 .con2-top{
+    width: 100%;
+    height: 67px;
+    text-align: center;
+    font-size: 50px;
+    font-weight: 700;
+    margin-bottom: 2%;
+}
+.con2 .con2-bt{
+    width: 100%;
+    height: 734px;
+}
+.con2 .con2-bt-top{
+    width: 100%;
+    height: 36px;
+    text-align: center;
+    margin-bottom: 5%;
+}
+.con2 .con2-bt-top button{
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+.con2 .con2-bt-mid{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+.con2 .con2-bt-mid img{
+    width: 320px;
+    height: 400px;
+    padding-bottom: 5%;
+}
+.con2 .con2-bt-mid-con .con-age-1{
+    width: 45px;
+    height: 28px;
+    text-align: center;
+    background-color: #1cb2a9;
+    color: white;
+}
+.con2 .con2-bt-mid-con .con-age-2{
+    width: 45px;
+    height: 28px;
+    text-align: center;
+    background-color: #358cdc;
+    color: white;
+}
+.con2-bt-mid-con{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.con2 .con2-bt-bt{
+    display: flex;
+    justify-content: center;
+    padding-top: 8%;
+}
+.con2-bt-mid-con{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.con2-bt-mid-con strong,
+.con2-bt-mid-con span{
+    width: 100%;
+    padding: 5px 0 5px 0;
+}
+.con2 .con2-bt-bt button{
+    width: 180px;
+    height: 50px;
+    border: 1px solid black;
+    background: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+
+
+.con3{
+    width: 100%;
+    background-image: url(../image/민속박물관/con3배경.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.con3 .inner{
+    display: flex;
+    flex-direction: column;
+}
+.con3 .con3-top .span-top{
+    width: 100%;
+    height: 67px;
+    text-align: center;
+    font-size: 50px;
+    font-weight: 700;
+    margin-bottom: 2%;
+}
+.con3 .con3-mid{
+    display: flex;
+    justify-content: center;
+    gap: 40px;               
+}
+.con3 .con3-mid-left{
+    background-color: darkgreen;
+    width: 430px;
+    height: 456px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.con3 .con3-mid-left img{
+    width: 240px;
+    height: 336px;
+}
+.con3 .con3-mid-right{
+    background-color: white;
+    width: 643px;
+    height: 456px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.con3 .con3-mid-right .mid-right4 button{
+    width: 180px;
+    height: 50px;
+    border: none;
+    background-color: darkgreen;
+    cursor: pointer;
+    font-size: 15px;
+    color: white;
+}
+.con3 .con3-bt button{
+    width: 180px;
+    height: 50px;
+    border: 1px solid black;
+    background: none;
+    cursor: pointer;
+    font-size: 15px;
+}

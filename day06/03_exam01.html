@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @font-face {
+            font-family: 'MyFont';
+            src: url('../font/배민음식이름.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+         @font-face {
+            font-family: 'MyFont2';
+            src: url('../font/배민\ 메뉴\ 내용.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+         }
+        body{
+            background-image: url(../image/호수.jpeg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .topbar{
+            font-family: 'MyFont';
+            font-size: 20px;
+        }
+        a{
+            font-family: 'MyFont2';
+            font-size: 15px;
+            color: aliceblue;
+            float: right;
+            margin-left: 2%;
+        }
+        .text{
+            margin-top: 300px;
+            margin-left: 50%;
+            transform: translate(-50%,-50%);
+        }
+        h1{
+            flex-wrap: nowrap;
+            color: aliceblue;
+        }
+        button{
+            background-color: whitesmoke;
+            width: 20%;
+            margin-left: 50%;
+            transform: translate(-50%);
+            height: 40px;
+            border: none;
+            border-radius: 10px;
+        }
+        button:hover{
+            background-color: gray;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        CHACHA
+        <a href="">BOARD</a>
+        <a href="">SIGNUP</a>
+        <a href="">LOGIN</a>
+        <a href="">HOME</a>
+    </div>
+    <div class="text">
+        <h1>Welcome to Fornt-End World</h1>
+        <button>Learn More</button>
+    </div>
+</body>
+</html>

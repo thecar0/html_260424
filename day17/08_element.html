@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>element 생성방법</h1>
+    <!-- 
+    let str += ''; => `<li>${value}</li>` => innerHTML 로 추가
+
+    createElement : element 생성
+    appendChild : 대상 엘리먼트의 자식으로 추가
+    remove() : 엘리먼트 제거
+    -->
+
+    <button id="btn1">li add</button>
+    <button id="btn2">li add(str)</button>
+    <button id="btn3">li add_one</button>
+    <button id="btn4">li add_one(str)</button>
+    
+    <ul id="ul"></ul>
+    <ol id="ol"></ol>
+
+    <script>
+        const datas = ['HTML','CSS','JS','SQL','JAVA'];
+        const ul = document.getElementById('ul');
+        const ol = document.getElementById('ol');
+
+        // createElement => appendChild
+        document.getElementById('btn1').addEventListener('click',()=>{
+            ul.innerHTML = '';
+            datas.forEach(v =>{
+                let li = document.createElement('li');
+                li.textContent = v;
+                ul.appendChild(li);
+            });
+        });
+
+        document.getElementById('btn2').addEventListener('click',()=>{
+            let str = '';
+            datas.forEach(v => str+= `<li>${v}</li>`);
+            ul.innerHTML = str;
+        });
+
+        let index = 0;
+        
+        document.getElementById('btn3').addEventListener('click', () => {
+            if (index >= datas.length) return;
+
+            let li = document.createElement('li');
+            li.textContent = datas[index];
+            ol.appendChild(li);
+
+            index++;
+        });
+        
+        document.getElementById('btn4').addEventListener('click', ()=>{
+            let str = datas.shift();
+            if(str != undefined) {
+                ol.innerHTML += `<li>${str}</li>`;
+            }
+        });
+        </script>
+</body>
+</html>

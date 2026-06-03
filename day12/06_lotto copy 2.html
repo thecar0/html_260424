@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lotto Auto</title>
+
+<style>
+body{
+    font-family: Pretendard, Arial, sans-serif;
+    background:#f2f4f8;
+    text-align:center;
+    padding:40px;
+}
+.container{
+    background:white;
+    max-width:480px;
+    margin:auto;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+button{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#2d7ff9;
+    color:white;
+    font-weight:bold;
+}
+button:hover{ background:#1b63d6; }
+
+.balls{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+.ball{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:white;
+}
+.yellow{background:#fbc400;}
+.blue{background:#69c8f2;}
+.red{background:#ff7272;}
+.gray{background:#aaa;}
+.green{background:#b0d840;}
+.bonus{background:#444;}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* 폭죽 */
+.firework{
+    position:fixed;
+    width:10px;
+    height:10px;
+    background:gold;
+    border-radius:50%;
+    animation:boom 1s forwards;
+}
+@keyframes boom{
+    100%{transform:scale(15);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 로또 자동 추첨</h1>
+
+<div class="container">
+
+    <button id="makeMy">내 로또 번호 생성</button>
+    <div class="balls" id="myNums"></div>
+
+    <button id="auto">🎯 1등 나올 때까지 자동 실행</button>
+    <div class="balls" id="winNums"></div>
+
+    <div id="result">대기중</div>
+</div>
+
+<script>
+let myLotto = [];
+let winLotto = [];
+let bonus = 0;
+let count = 0;
+let timer = null;
+
+const myBox = document.getElementById('myNums');
+const winBox = document.getElementById('winNums');
+const resultBox = document.getElementById('result');
+
+function makeLotto(){
+    const set = new Set();
+    while(set.size < 6){
+        set.add(Math.floor(Math.random()*45)+1);
+    }
+    return [...set].sort((a,b)=>a-b);
+}
+
+function color(n){
+    if(n<=10) return 'yellow';
+    if(n<=20) return 'blue';
+    if(n<=30) return 'red';
+    if(n<=40) return 'gray';
+    return 'green';
+}
+
+function render(box, nums, bonusNum){
+    box.innerHTML='';
+    nums.forEach(n=>{
+        const d=document.createElement('div');
+        d.className=`ball ${color(n)}`;
+        d.innerText=n;
+        box.appendChild(d);
+    });
+    if(bonusNum){
+        const p=document.createElement('div');
+        p.innerText='+';
+        p.style.fontSize='22px';
+        box.appendChild(p);
+
+        const b=document.createElement('div');
+        b.className='ball bonus';
+        b.innerText=bonusNum;
+        box.appendChild(b);
+    }
+}
+
+function firework(){
+    for(let i=0;i<6;i++){
+        const f=document.createElement('div');
+        f.className='firework';
+        f.style.left=Math.random()*innerWidth+'px';
+        f.style.top=Math.random()*innerHeight+'px';
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+
+document.getElementById('makeMy').onclick=()=>{
+    myLotto = makeLotto();
+    render(myBox,myLotto);
+    resultBox.innerText='내 번호 생성 완료';
+};
+
+function autoDraw(){
+    count++;
+
+    winLotto = makeLotto();
+    do{
+        bonus = Math.floor(Math.random()*45)+1;
+    }while(winLotto.includes(bonus));
+
+    render(winBox, winLotto, bonus);
+
+    const match = myLotto.filter(n=>winLotto.includes(n)).length;
+
+    resultBox.innerText = `자동 추첨 중... (${count.toLocaleString()}회)`;
+
+    if(match === 6){
+        clearInterval(timer);
+        resultBox.innerText = `🎉 1등 당첨! (${count.toLocaleString()}번 만에 성공)`;
+        firework();
+    }
+}
+
+document.getElementById('auto').onclick=()=>{
+    if(myLotto.length===0){
+        alert('내 로또 번호 먼저 생성해라');
+        return;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    count = 0;
+    clearInterval(timer);
+    timer = setInterval(autoDraw, 10); // 속도 조절 가능
+};
+</script>
+
+</body>
+</html>

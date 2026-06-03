@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+    set을 생성하고, 1~10까지 랜덤수 5개를 채워서 출력 (중복 X)
+    -->
+    <h1 id="result"></h1>
+
+    <script>
+        const result = document.getElementById('result');
+        const mySet = new Set();
+
+        while (mySet.size < 5) {
+            const num = Math.floor(Math.random() * 10) + 1;
+            mySet.add(num);
+        }
+
+        result.innerHTML= [...mySet];
+    </script>
+</body>
+</html>

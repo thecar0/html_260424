@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!-- 
+계좌 myAccount, yourAccount => 송,입,출금 
+
+1. 객체 (object)를 사용하여 생성
+2. class로 생성    
+-->    
+
+<script>
+    class Bank{
+        constructor(name, balance){
+            this.name = name;
+            this.balance = balance;
+        }
+
+        deposit(amount){
+            this.balance += amount;
+            console.log(`${amount}원 입금 -> 잔액: ${this.balance}원`);
+        }
+
+        withdraw(amount){
+            if (this.balance < amount) {
+                console.log("잔액 부족");
+                return false;
+            }
+            this.balance -= amount;
+            console.log(`${amount}원 출금 -> 잔액: ${this.balance}원`);
+            return true;
+        }
+
+        transfer(amount, name){
+            if (this.balance < amount) {
+                console.log("잔액 부족");
+                return false;
+            }
+            this.balance -= amount;
+            console.log(`${name}에게 ${amount}원 송금 -> 잔액: ${this.balance}원`);
+        }
+    }
+    const myAccount = new Bank("me", 100000);
+    const yourAccount = new Bank("you", 50000);
+    
+    myAccount.deposit(10000);
+    myAccount.withdraw(20000);
+    myAccount.transfer(40000, 'you');
+
+
+
+
+
+    const myAccount2 = {
+        owner: "me",
+        balance: 100000,
+
+        deposit(amount) {
+            this.balance += amount;
+            console.log(`${amount}원 입금 → 잔액: ${this.balance}원`);
+        },
+
+        withdraw(amount) {
+            if (this.balance < amount) {
+                console.log("잔액 부족");
+                return;
+            }
+            this.balance -= amount;
+            console.log(`${amount}원 출금 → 잔액: ${this.balance}원`);
+        },
+
+        transfer(amount, name) {
+            if (this.balance < amount) {
+                console.log("송금 실패: 잔액 부족");
+                return;
+            }
+            this.withdraw(amount);
+            targetAccount.deposit(amount);
+            console.log(`${name}에게 ${amount}원 송금`);
+        }
+    };  
+
+    const yourAccount2 = {
+        owner: "you",
+        balance: 50000,
+
+        deposit(amount) {
+            this.balance += amount;
+        },
+
+        withdraw(amount) {
+            this.balance -= amount;
+        }
+    };
+
+    myAccount.deposit(20000);
+    myAccount.transfer(30000, yourAccount2);
+</script>
+</body>
+</html>

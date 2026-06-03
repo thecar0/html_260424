@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>구구단 Game</h1>
+    <fieldset>
+        <button type="button" id="startBtn">문제 출제</button>
+        <ol id="q"></ol>
+
+        <button id="compareBtn">정답확인</button>
+        <h3 id="print"></h3>
+    </fieldset>
+    <!-- 
+    문제 출제 버튼 누르면
+    ex ) 1. 5 * 3 = [빈칸 => user 입력]
+         2. 4 * 8 = [빈칸 => user 입력]
+         3. 1 * 4 = [빈칸 => user 입력]
+         4. 7 * 8 = [빈칸 => user 입력]
+         ...
+         10. 5 * 8 = [빈칸 => user 입력]  // 1~9 숫자 랜덤
+
+    정답 확인 버튼을 누르면
+    정답개수 : 00 / 정답률 : 00% (소숫점 X)
+    -->
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const q = document.getElementById('q');
+        const compareBtn = document.getElementById('compareBtn');
+        const print = document.getElementById('print');
+
+        let answer = [];
+
+        startBtn.addEventListener('click', () =>{
+            q.innerHTML = '';
+            print.textContent = '';
+            answer = [];
+
+            for(let i=0; i<10; i++){
+                const a = Math.floor(Math.random()*9)+1;
+                const b = Math.floor(Math.random()*9)+1;
+
+                answer.push(a*b);
+
+                q.innerHTML += `<li>  ${a} x ${b} = <input type="number" class="userAnswer"></li>`;
+            }
+        });
+
+        compareBtn.addEventListener('click', ()=>{
+            const inputs = document.querySelectorAll('.userAnswer');
+
+            let count = 0;
+            
+            inputs.forEach((input, i)=>{
+                if(Number(input.value) === answer[i]){
+                    count++;
+                }
+            });
+
+            const rate = Math.floor((count / answer.length) * 100);
+
+            print.textContent = ` 정답개수 : ${count} / 정답률 : ${rate}%`;
+        });
+    </script>
+</body>
+</html>

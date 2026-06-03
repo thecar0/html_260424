@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(245, 245, 215);
+        }
+        .box{
+            width: 460px;
+            height: 300px;
+            background-color: rgb(148, 198, 221);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 20px;
+        }
+        .id{
+            width: 380px;
+            height: 35px;
+            background-color: white;
+            flex: 1;
+            border: none;
+            outline: none;
+            min-width: 0;
+            border-radius: 5px;
+            margin-top: 8%;
+            margin-left: 8%;
+        }
+        .password{
+            width: 380px;
+            height: 35px;
+            background-color: white;
+            flex: 1;
+            border: none;
+            outline: none;
+            min-width: 0;
+            border-radius: 5px;
+            margin-top: 5%;
+            margin-left: 8%;
+        }
+        button{
+            width: 380px;
+            height: 35px;
+            background-color: white;
+            flex: 1;
+            border: none;
+            outline: none;
+            min-width: 0;
+            border-radius: 5px;
+            margin-top: 5%;
+            margin-left: 8%;
+            margin-bottom: 13%;
+        }
+        a{
+            font-size: 14px;
+            margin: 30%;
+            color: azure;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <form action="">
+            <input type="text" class="id" placeholder="아이디">
+            <input type="text" class="password" placeholder="비밀번호"><br>
+            <button class="log">로그인</button>
+        </form>
+        <a href="">비밀번호를 잊어버리셨나요?</a>
+    </div>
+
+    <script>
+        // event input
+        // id : 8자 이상
+        // pw : 영어, 숫자, 특수문자 1개씩을 포함한 8자 이상 => regExp(정규표현식 사용)
+        // 두 조건이 맞을때만 버튼 disabled 해지
+        // 객체. disabled = true => 비활성 , false => 활성
+
+        const idInput = document.querySelector('.id');
+        const pwInput = document.querySelector('.password');
+        const loginBtn = document.querySelector('.log');
+
+        loginBtn.disabled = true;
+
+         // 정규식
+        const idReg = /^.{8,}$/; 
+        // 영어 + 숫자 + 특수문자 각각 1개 이상, 전체 8자 이상
+        const pwReg = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+    
+        function idpwCheck(){
+            const idCheck = idReg.test(idInput.value);
+            const pwCheck = pwReg.test(pwInput.value);
+
+            loginBtn.disabled = !(idCheck && pwCheck);
+        }
+        idInput.addEventListener('input', idpwCheck);
+        pwInput.addEventListener('input', idpwCheck);
+
+    </script>
+</body>
+</html>

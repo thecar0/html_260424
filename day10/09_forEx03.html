@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            border-color: rgb(115, 184, 184);
+        }
+        
+        #result {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+        }
+
+        #result > div {
+            padding: 16px 20px;
+            border-radius: 10px;
+            background: #e0e8f8;
+            width: 280px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        /* key 스타일 */
+        #result strong {
+            display: inline-block;
+            min-width: 80px;
+            color: #444;
+            font-weight: 600;
+        }
+
+        /* 전체 줄이 뜨는 것처럼 보이게 */
+        #result div {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* 플레이리스트 줄 간격 */
+        #result br {
+            line-height: 1.8;
+        }
+
+        /* playlist 항목 */
+        #result div br + text {
+            margin-left: 12px;
+        }
+
+        #result strong:last-of-type {
+            position: relative;
+            padding-left: 28px;
+        }
+        
+        #result strong:last-of-type::before {
+            content: "💿";
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: inline-block;
+            animation: spinCD 1.5s linear infinite;
+        }
+        
+        /* 애니메이션 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes spinCD {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <h1>향상된 for</h1>
+    <h3>
+        for in / for of
+    </h3>
+    <!-- 
+    for(변수 : 리스트){             // java => js 는 : 대신 in, or, of 사용
+        코드;
+    }
+    
+    - for in : object 안의 내용을 탐색할 때 사용 { key:value }
+                for(let key in objecr){
+                    code;
+                    object.key = value 가 리턴
+                }
+    - for of : array 배열 안의 내용을 탐색할 때 사용 []
+                for(let value of array){        //[1,2,3,4]
+                     code;
+                }
+    -->
+    <button id="btn">click</button>
+    <div id="result"></div>
+
+    <script>
+        // 배열 생성
+        const people = ['kim','lee','park','hong'];
+
+        // 일반 for문
+        for(let i=0; i<people.length; i++){
+            console.log(people[i]);
+        }
+        // 향상된 for문
+        for(let p of people){
+            console.log(p);
+        }
+
+        // 객체 생성
+        const me = {
+            name: 'hong',
+            age: 20,
+            email: '123@naver.com'
+        }
+        
+        // 향상된 for문
+        for(let key in me){
+            // me[keyName]
+            console.log(key+":"+me[key]);
+        }
+
+        const member = {
+            name: 'park',
+            age: 30,
+            favors: ['baseball', 'game', 'movie']
+        }
+        for(let key in member){
+            console.log(member[key]);
+            if(key == 'favors'){
+                for(let m of member[key]){
+                    console.log(m);
+                }
+            }
+        }
+
+        const musician = {
+            name: "IU",
+            age: 20,
+            addr: 'seoul',
+            playList: ['너랑나', '좋은날', '밤편지']
+        }
+
+        document.getElementById('btn').addEventListener('click', clickEvent);
+
+        function clickEvent(){
+            const result = document.getElementById('result');
+            let str = '<div>';     
+            for(let key in musician){
+                if(key == 'playList'){
+                    str += `<strong>${key}</strong><br>`;
+                    for(let m of musician[key]){
+                        str += `- ${m}<br>`;
+                    }
+                }else{
+                    str += `<strong>${key}</strong> : ${musician[key]}<br>`;
+                }
+            }
+            str += '</div>';
+            result.innerHTML = str;
+        }
+            
+            for(let key in musician){
+                console.log(member[key]);
+                if(key == 'playList'){
+                    for(let m of musician[key]){
+                        console.log(m);
+                    }
+                }
+            }
+    </script>
+</body>
+</html>

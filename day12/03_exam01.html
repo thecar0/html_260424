@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            width: 100px;
+            height: 100px;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            border: none;
+            cursor: pointer;
+        }
+        #rockBtn{
+            background-image: url(../image/바위.png);
+        }
+        #scissorsBtn{
+            background-image: url(../image/가위.png);
+        }
+        #paperBtn{
+            background-image: url(../image/보.png);
+        }
+    </style>
+</head>
+<body>
+    <h1>GAME</h1>
+    <button type="button" id="scissorsBtn"></button>
+    <button type="button" id="rockBtn"></button>
+    <button type="button" id="paperBtn"></button>
+    <ol id="ol"></ol> <!-- 현재판까지의 유저들의 결과값, 승리를 누가 했는지 출력-->
+    <h3 id="h3"></h3> <!-- 승리(win), 동점(draw), 패배(lose) 갯수 -->
+    <h3>승률은 <span id="result"></span>%입니다.</h3>
+    
+    <script>
+        // 가위바위보 게임
+        // com = random / player = 버튼 선택
+        // 0 가위 / 1 바위 / 2 보
+        // 승률 계산 (승 / (10-무))*100 소수 둘째자리까지 표현
+        const ol = document.getElementById('ol');
+        const h3 = document.getElementById('h3');
+        const resultSpan = document.getElementById('result');
+
+        const rsp = ['가위', '바위', '보'];
+
+        let win = 0, draw = 0, lose = 0;
+        let gameCount = 0;
+
+        document.getElementById('scissorsBtn').onclick = () => playGame(0);
+        document.getElementById('rockBtn').onclick = () => playGame(1);
+        document.getElementById('paperBtn').onclick = () => playGame(2);
+
+        function playGame(player){
+            gameCount++;
+        
+            const com = Math.floor(Math.random() * 3);
+            let result = '', emoji = '';
+        
+            if(player === com){
+                draw++;
+                result = '무승부';
+                emoji = '🤝';
+            }else if(
+                (player === 0 && com === 2) ||
+                (player === 1 && com === 0) ||
+                (player === 2 && com === 1)
+            ){
+                win++;
+                result = '승리';
+                emoji = '🏆';
+            }else{
+                lose++;
+                result = '패배';
+                emoji = '💀';
+            }
+        
+            ol.innerHTML =
+                `결과 -> player(${rsp[player]}) / com(${rsp[com]}) : ${result} ${emoji}`;
+        
+            h3.innerHTML = `승리 ${win} / 무승부 ${draw} / 패배 ${lose}`;
+        
+            const total = gameCount - draw;
+            const winRate = total === 0 ? 0 : ((win / total) * 100).toFixed(2);
+            resultSpan.innerHTML = winRate;
+        }
+    </script>
+</body>
+</html>

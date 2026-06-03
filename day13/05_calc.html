@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* 본체 */
+        .container {
+            width: 360px;
+            padding: 22px;
+            border-radius: 10px;
+            position: relative;
+
+            /* 윗면 */
+            background: linear-gradient(#f2f4f7, #d2d7df);
+
+            /* 본체 두께 + 분리감 */
+            box-shadow:
+                inset 0 3px 0 rgba(255,255,255,0.9),   /* 상단 빛 */
+                inset 0 -4px 0 rgba(0,0,0,0.25),       /* 하단 음영 */
+                0 15px 0 #8f96a1,                      /* ← 이게 두께 핵심 */
+                0 28px 40px rgba(0,0,0,0.45);          /* 바닥 그림자 */
+        }
+        /* 디스플레이 */
+        #printResurlt {
+            background: #cfd6e0;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 34px;
+            text-align: right;
+            color: #222;
+            margin-bottom: 20px;
+            box-shadow:
+                inset 0 2px 4px rgba(0,0,0,0.15),
+                inset 0 -1px 0 rgba(255,255,255,0.5);
+        }
+        
+        /* 키보드 영역 */
+        .area {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+        
+        /* 키캡 */
+        .btn {
+            height: 60px;
+            border-radius: 10px;
+            border: none;
+            font-size: 20px;
+            background: linear-gradient(#ffffff, #dfe5ee);
+            color: #222;
+            cursor: pointer;
+            position: relative;
+        
+            /* 입체 핵심 */
+            box-shadow:
+                0 6px 0 #b7bfcc,        /* 키 바닥 */
+                0 8px 14px rgba(0,0,0,0.25);
+            transition: transform 0.05s, box-shadow 0.05s;
+        }
+       
+        /* 숫자 키 */
+        .btn.number {
+            font-weight: 500;
+        }
+        
+        /* 연산자 키 */
+        .btn.operator {
+            background: linear-gradient(#f0f5ff, #dbe6ff);
+            color: #2f6df6;
+        }
+        
+        /* = 키 */
+        .btn.equal {
+            background: linear-gradient(#4f7cff, #2f5ef0);
+            color: #fff;
+            box-shadow:
+                0 6px 0 #1f46b5,
+                0 8px 14px rgba(0,0,0,0.3);
+        }
+        
+        /* C 버튼 */
+        .btn.clear {
+            grid-column: span 4;   /* 네 칸 전부 차지 */
+            background: linear-gradient(#ffecec, #f5caca);
+            color: #b00020;
+            font-weight: 600;
+        
+            box-shadow:
+                0 6px 0 #cfa3a3,
+                0 8px 14px rgba(0,0,0,0.25);
+        }
+
+        /* C 눌림 */
+        .btn.clear:active {
+            transform: translateY(6px);
+            box-shadow:
+                0 2px 0 #cfa3a3,
+                0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* 눌림 효과 (핵심) */
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow:
+                0 2px 0 #b7bfcc,
+                0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="printResurlt">0</h1>
+        <div class="area">
+            <button type="button" class="btn number" value="7">7</button>
+            <button type="button" class="btn number" value="8">8</button>
+            <button type="button" class="btn number" value="9">9</button>
+            <button type="button" class="btn operator" value="/">/</button>
+
+            <button type="button" class="btn number" value="4">4</button>
+            <button type="button" class="btn number" value="5">5</button>
+            <button type="button" class="btn number" value="6">6</button>
+            <button type="button" class="btn operator" value="*">*</button>
+
+            <button type="button" class="btn number" value="1">1</button>
+            <button type="button" class="btn number" value="2">2</button>
+            <button type="button" class="btn number" value="3">3</button>
+            <button type="button" class="btn operator" value="-">-</button>
+
+            <button type="button" class="btn number" value=".">.</button>
+            <button type="button" class="btn number zero" value="0">0</button>
+            <button type="button" class="btn equal" value="=">=</button>
+            <button type="button" class="btn operator" value="+">+</button>
+
+            <button type="button" class="btn clear" value="c">C</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('printResurlt');
+        const buttons = document.querySelectorAll('.area button');
+
+        let current = '';
+        let stored = null;
+        let operator = null;
+        let equalsClickCheck = false;
+
+        function calculate(a, b, op) {
+            a = Number(a);
+            b = Number(b);
+        
+            let result = 0;
+            
+            switch (op) {
+                case '+': result = a + b; break;
+                case '-': result = a - b; break;
+                case '*': result = a * b; break;
+                case '/': result = b === 0 ? alert("Error") : a / b; break;
+            }
+            return Number(result.toFixed(2));
+        }
+
+        function updateDisplay() {
+            if (stored !== null && operator !== null && current !== '') {
+                display.textContent = `${stored} ${operator} ${current}`;
+            }else if (stored !== null && operator !== null) {
+                display.textContent = `${stored} ${operator}`;
+            }else if (current !== '') {
+                display.textContent = current;
+            }else {
+                display.textContent = '0';
+            }
+        }
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const value = button.value;
+            
+                if (!isNaN(value)) {
+                    if (equalsClickCheck) {
+                        current = '';
+                        stored = null;
+                        operator = null;
+                        equalsClickCheck = false;
+                    }
+                    current += value;
+                    updateDisplay();
+                    return;
+                }
+            
+                if (value === '.') {
+                    if (!current.includes('.')) {
+                        current = current === '' ? '0.' : current + '.';
+                        updateDisplay();
+                    }
+                    return;
+                }
+            
+                if (['+', '-', '*', '/'].includes(value)) {
+                    if (current !== '') {
+                        if (stored === null) {
+                            stored = current;
+                        } else {
+                            stored = calculate(stored, current, operator);
+                        }
+                        current = '';
+                    }
+                    operator = value;
+                    equalsClickCheck = false;
+                    updateDisplay();
+                    return;
+                }
+            
+                if (value === '=') {
+                    if (stored !== null && current !== '' && operator) {
+                        const result = calculate(stored, current, operator);
+                        display.textContent = result;
+                        stored = result;
+                        current = '';
+                        operator = null;
+                        equalsClickCheck = true;
+                    }
+                    return;
+                }
+            
+                if (value === 'c') {
+                    current = '';
+                    stored = null;
+                    operator = null;
+                    equalsClickCheck = false;
+                    display.textContent = '0';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

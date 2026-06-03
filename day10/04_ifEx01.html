@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>오늘은??</h1>
+    <button id="btn">today</button>
+    <h1 id="result"></h1>
+    <!-- 오늘날짜와 요일 출력 
+     2026. 05. 13. (수) -->
+
+    
+    <script>
+        document.getElementById('btn').addEventListener('click', fulltoday);
+
+        let today = new Date();
+        let year = today.getFullYear();
+        let date = today.toLocaleDateString();
+        let day = today.getDay();
+        let week = '';
+
+        function daychange(){
+            switch(day){
+                case 0: week = '일'; break;
+                case 1: week = '월'; break;
+                case 2: week = '화'; break;
+                case 3: week = '수'; break;
+                case 4: week = '목'; break;
+                case 5: week = '금'; break;
+                case 6: week = '토'; break;
+            }
+        }
+        function fulltoday(){
+            return `${year}. ${month}. ${date}. ( ${week} )`;
+        }
+
+    </script>
+</body>
+</html>

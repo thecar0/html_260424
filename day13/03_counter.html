@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+    + => 1씩 증가
+    - => 1씩 감소 (값이 0이면 더이상 감소 X)
+    -->
+    <button id="minus"> - </button>
+    <span id="count">0</span>
+    <button id="plus"> + </button>
+
+    <script>
+        const plusBtn = document.getElementById('plus');
+        const minusBtn = document.getElementById('minus');
+        const countSpan = document.getElementById('count');
+        
+        let count = 0;
+
+        plusBtn.addEventListener('click', () =>{            
+            count++;
+            countSpan.textContent = count;
+        });
+
+        minusBtn.addEventListener('click', () =>{            
+            if(count === 0){
+                alert("오류");
+                return;
+            }else{
+                count--;
+                countSpan.textContent = count;
+            }
+        });
+    </script>
+</body>
+</html>

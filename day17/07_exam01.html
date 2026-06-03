@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to bottom, #f3f8ff, #ffffff);
+            color: #1f2d3d;
+            text-align: center;
+        }
+
+        /* ================= 타이틀 ================= */
+        #h1 {
+            margin-top: 40px;
+            font-size: 42px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        #h1::after {
+            content: '✈';
+            display: block;
+            margin-top: 10px;
+            color: #2aa3ff;
+            font-size: 20px;
+            position: absolute;
+            left: 50%;
+            top: -35px;
+            transform: translateX(-50%);
+            font-size: 28px;
+            z-index: 2;
+        }
+
+        #h1::before {
+            content: "☁ ☁ ☁ ☁ ☁ ☁ ☁ ☁ ☁";
+            position: absolute;
+            top: -38px;
+            left: -200px;
+            font-size: 26px;
+            letter-spacing: 40px;
+            opacity: 0.6;
+            white-space: nowrap;
+            animation: cloudPass 12s linear infinite;
+            z-index: 1;
+        }
+        
+        /* 구름 이동 */
+        @keyframes cloudPass {
+             from {
+                transform: translateX(120vw);
+            }
+            to {
+                transform: translateX(-200px);
+            }
+        }
+        /* ================= 메뉴 ================= */
+        div {
+            margin-top: 20px;
+        }
+
+        span {
+            margin: 0 18px;
+            cursor: pointer;
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: #555;
+            position: relative;
+        }
+
+        span::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #2aa3ff;
+            transition: 0.3s;
+        }
+
+        span:hover {
+            color: #2aa3ff;
+        }
+
+        span:hover::after {
+            width: 100%;
+        }
+
+        /* ================= 이미지 ================= */
+        #photo {
+            display: block;
+            margin: 40px auto;
+            width: 720px;
+            max-width: 90vw;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        /* hover 시 살짝 떠오르는 느낌 */
+        #photo:hover {
+            transform: translateY(-6px);
+        }
+
+        /* ================= 비행 경로 라인 ================= */
+        body::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 1px;
+            margin: 50px auto;
+            background: linear-gradient(to right, transparent, #2aa3ff, transparent);
+        }
+    </style>
+</head>
+<body>
+    <h1 id="h1">Travel</h1>
+    <div>
+        <span onclick="changeImg('home')">HOME</span>
+        <span onclick="changeImg('seoul')">Seoul</span>
+        <span onclick="changeImg('tokyo')">Tokyo</span>
+        <span onclick="changeImg('paris')">Paris</span>
+    </div>
+    <img id="photo" src="../image/home.jpg">
+    
+    <script>
+        function changeImg(city){
+            document.getElementById('photo').src = `../image/${city}.jpg`;
+        }
+    </script>
+</body>
+</html>

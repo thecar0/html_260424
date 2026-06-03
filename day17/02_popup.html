@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        popup => window 메서드 종류
+    </h1>
+    <!-- 
+    alert() / prompt() / confirm()
+    window.open('url', 'window name', option(seze, scroll));
+    window.close();
+    -->
+
+    <button onclick="openwindow()">popup 열기</button>
+    <button onclick="closewindow()">popup 닫기</button>
+    <button id="alertBtn">alert</button>
+    <button id="promptBtn">prompt</button>
+    <button id="confirmBtn">confirm</button>
+
+    <h3 id="h3"></h3>
+    <script>
+        let popup;
+
+        function openwindow(){
+            popup = window.open('01_BOM.html', 'mypopup', 'width=400, height=500');
+        }
+
+        function closewindow(){
+            if(popup){
+                popup.close();
+            }
+        }
+
+        const h3 = document.getElementById('h3');
+
+        document.getElementById('alertBtn').onclick = () => {
+            alert('알림창입니다');
+        };
+
+        document.getElementById('promptBtn').onclick = () => {
+            const value = prompt('내용 입력');
+            h3.textContent = value;
+        };
+
+        document.getElementById('confirmBtn').onclick = () => {
+            const result = confirm('확인하시겠습니까?');
+            h3.textContent = result ? '확인' : '취소';
+        };
+    </script>
+</body>
+</html>
