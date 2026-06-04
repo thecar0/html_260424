@@ -1,0 +1,104 @@
+.header {
+  width: 100%;
+  height: 60px;
+  background-color: #1a1a1a;
+}
+
+.header h2 {
+  color: #ffffff;
+  font-size: 16px;
+  margin: 0;
+  padding-top: 18px;
+  padding-left: 30px;
+}
+
+.container {
+  width: 1200px;
+  margin: 0 auto;
+}
+
+.main-visual {
+  width: 500px;
+  float: left;
+}
+
+.main-visual img {
+  width: 100%;
+}
+
+.content-group {
+  width: 600px;
+  float: right;
+}
+
+.portfolio-header {
+  margin-top: 40px;
+  margin-bottom: 65px;
+  margin-left: 65px;
+  margin-right: 65px;
+}
+
+.portfolio-header .category {
+  font-size: 16px;
+  color: #4A4A4A;
+  margin-bottom: 10px;
+}
+
+.portfolio-header .title {
+  font-size: 32px;
+  color: #1B1B1B;
+  margin: 0;
+  margin-bottom: 30px;
+}
+
+.portfolio-header .description {
+  font-size: 16px;
+  color: #7A7A7A;
+  line-height: 25px;
+}
+
+.sub-images {
+  width: 100%;
+}
+
+.sub-img-item {
+  width: 290px;
+  float: left;
+  margin: 5px;
+  position: relative;
+}
+
+.sub-img-item.tall {
+  width: 290px;
+  height: 400px;
+}
+
+.sub-img-item.wide {
+  width: 290px;
+  height: 195px;
+}
+
+.sub-img-item.square {
+  width: 290px;
+  height: 195px;
+}
+
+.sub-images img {
+  width: 100%;
+  height: 100%;
+}
+
+.btn-view-more {
+  position: absolute;
+  top: 40%;
+  left: 20%;
+  width: 160px;
+  height: 40px;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  text-align: center;
+  line-height: 40px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+}
